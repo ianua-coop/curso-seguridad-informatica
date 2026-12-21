@@ -14,6 +14,23 @@ python3 -m http.server 8000
 
 Abrí http://localhost:8000.
 
+## Docker
+
+La imagen usa nginx sin privilegios de root, escucha en el puerto **8080** y agrega cabeceras de seguridad
+(CSP, `X-Content-Type-Options`, `Referrer-Policy`, entre otras). Tiene un endpoint `/healthz`.
+
+```bash
+docker build -t curso-seguridad .
+docker run --rm -p 8080:8080 curso-seguridad
+```
+
+## Deploy en Coolify
+
+1. **New Resource → Public/Private Repository (GitHub)** y elegí este repositorio, rama `main`.
+2. **Build Pack:** Dockerfile.
+3. **Ports Exposes:** `8080`.
+4. Asigná el dominio y desplegá. Coolify puede usar `/healthz` como ruta de health check.
+
 ## Deploy en Vercel
 
 Importá el repositorio en Vercel. Como es un sitio estático, dejá "Framework Preset" en **Other**; no hace falta
